@@ -31,14 +31,22 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    public: {
+      // O endereço do site publicado (ex.: https://margem.studio), sem barra no fim. As prévias de link (WhatsApp,
+      // Instagram, LinkedIn, Facebook) só mostram a imagem com endereço completo. Defina no build:
+      // NUXT_PUBLIC_SITE_URL=https://seu-dominio npx nuxt generate (ou troque o valor aqui).
+      siteUrl: '',
+    },
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' },
-      title: 'Margem · estúdio de marcas em Recife',
+      // título, descrição e a imagem da prévia do link: app/data/site.ts (seo), aplicados em app.vue
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Estúdio de design de marcas em Recife. 41 projetos desde 2016.' },
       ],
       style: [{ innerHTML: 'body { margin: 0; }', tagPriority: 'critical' }],
       script: [{ innerHTML: scriptDoTema, tagPriority: 'critical' }],

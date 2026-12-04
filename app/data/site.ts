@@ -19,3 +19,13 @@ export const nav = [
   { rotulo: 'Estúdio', href: '#estudio' },
   { rotulo: 'Contato', href: '#contato' },
 ]
+
+// A página nos buscadores e na prévia do link (WhatsApp, Instagram, LinkedIn, Facebook, X).
+// imagem: arquivo em public/, 1200 × 630, JPG (o formato que todas as redes aceitam). Na demo, um print do hero.
+// O endereço completo da imagem precisa do domínio do site: NUXT_PUBLIC_SITE_URL no build (ver nuxt.config.ts).
+export const seo = {
+  titulo: 'Margem · estúdio de marcas em Recife',
+  descricao: 'Estúdio de design de marcas em Recife. 41 projetos desde 2016.',
+  nomeDoSite: 'Margem',
+  imagem: { arquivo: 'og-hero.jpg', largura: 1200, altura: 630, alt: 'Margem: marcas que ainda fazem sentido daqui a dez anos' },
+}

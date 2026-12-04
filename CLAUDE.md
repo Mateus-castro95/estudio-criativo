@@ -14,7 +14,7 @@ Landing page da Margem, um estúdio de design de marcas fictício em Recife: **u
 
 ```
 app/
-  app.vue                           favicon e preload (com o baseURL)
+  app.vue                           título, descrição, prévia do link (Open Graph), favicon e preload
   pages/index.vue                   a ordem das seções (tirar uma seção = apagar a linha dela)
   components/                       uma seção por componente, com o CSS dela
     SiteNav.vue  SecaoTunel.vue  SecaoEstudio.vue  SecaoMetodo.vue  SecaoIndice.vue  SecaoContato.vue
@@ -95,7 +95,7 @@ Quase toda troca é editar `app/data/` (cada arquivo explica o formato no topo),
 | depoimento, céu de fotos, convite, e-mail, endereço, redes | `data/contato.ts` |
 | wordmark | `MarcaWordmark.vue` (SVG em `currentColor`; outra proporção pede ajustar as larguras na nav, no hero e a conta de `.tunel__dica` no celular) |
 | cores | `tokens.css` + `TEMAS` no `nuxt.config.ts` |
-| título e descrição | `nuxt.config.ts` → `app.head` (o preload da primeira foto de case segue `data/casos.ts` sozinho, em `app.vue`) |
+| título, descrição e a imagem da prévia do link | `data/site.ts` (`seo`), aplicados em `app.vue`. A imagem fica em `public/` (1200 × 630, JPG; na demo, `og-hero.jpg`, um print do hero). Ela só aparece no WhatsApp, Instagram e afins com o domínio no build: `NUXT_PUBLIC_SITE_URL=https://dominio npx nuxt generate` (ou `siteUrl` no `nuxt.config.ts`). O preload da primeira foto de case segue `data/casos.ts` sozinho |
 | favicon | `public/favicon.svg` |
 
 - Caminho de foto nos dados é só o nome do arquivo; o template usa `foto(nome)`, que põe o `baseURL` (o favicon e o preload da primeira foto de case, em `app.vue`, também). Para publicar numa subpasta: `NUXT_APP_BASE_URL=/pasta/ npx nuxt generate`. Nunca escreva um caminho começando com `/` direto no template ou no JS.
