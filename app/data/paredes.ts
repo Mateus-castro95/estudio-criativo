@@ -1,0 +1,33 @@
+// As fotos das paredes do túnel (não aparecem na página: o túnel as espalha em 3D). Qualquer quantidade, de 12 em
+// diante; cada uma aparece duas ou três vezes, em ângulos diferentes. A proporção vem do próprio arquivo
+// (misture 3:2, 1:1 e 4:5, com 700 a 800 px no lado maior). Arquivos em public/trabalhos/.
+export const paredes: string[] = [
+  't01.webp',
+  't02.webp',
+  't03.webp',
+  't04.webp',
+  't05.webp',
+  't06.webp',
+  't07.webp',
+  't08.webp',
+  't09.webp',
+  't10.webp',
+  't11.webp',
+  't12.webp',
+  't13.webp',
+  't14.webp',
+  't15.webp',
+  't16.webp',
+  't17.webp',
+  't18.webp',
+  't19.webp',
+  't20.webp',
+  't21.webp',
+  't22.webp',
+  't23.webp',
+  't24.webp',
+  't25.webp',
+  't26.webp',
+  't27.webp',
+  't28.webp',
+]

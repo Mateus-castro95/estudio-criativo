@@ -1,0 +1,96 @@
+/* Cores em papéis, nunca pelo nome: trocar a paleta é mudar só este bloco (e a cor de fundo de TEMAS no nuxt.config.ts).
+   A paleta padrão é a "margem" (off-white quente, tinta quase preta, terracota e verde-mata); ?tema=noite e ?tema=mar
+   mostram outras duas. O túnel em 3D lê --cor-fundo daqui (o fundo e a neblina), então ele troca junto.
+   Contraste: texto sempre em --cor-tinta (ou --cor-tinta-2) sobre --cor-fundo e --cor-pilula; sobre o acento,
+   --cor-sobre-acento. A cor do site vem das fotos: o acento é um detalhe por seção, nunca um fundo grande. */
+:root {
+  --cor-fundo: #f2f0eb;        /* o papel do site, o fundo e a neblina do túnel, os véus atrás dos textos */
+  --cor-tinta: #141414;        /* texto, wordmark, fios fortes, pílula de ação */
+  --cor-tinta-2: #5d5b56;      /* texto secundário: rótulos, a contagem do índice */
+  --cor-apagada: #9c988f;      /* as etapas do método que ainda não chegaram */
+  --cor-fio: #dcd8cf;          /* fios finos, a régua, a vaga da foto ainda carregando */
+  --cor-pilula: #ffffff;       /* pílulas claras: nav e filtros */
+  --cor-acento: #d9653b;       /* terracota: a linha do índice sob o cursor, o hover da pílula escura */
+  --cor-sobre-acento: #ffffff; /* texto sobre o acento */
+  --cor-marca: #2f4a3a;        /* verde-mata: a marca desenhada no quadro da grade do método */
+  --cor-papel: #f7f5f0;        /* o papel da grade de construção */
+  --cor-guia: #a9a49a;         /* as linhas da grade de construção */
+  --cor-quadro: #ece9e2;       /* fundo dos quadros do método enquanto a foto carrega */
+  --cor-sombra: rgb(20 20 20 / .45); /* a sombra da foto que segue o cursor no índice */
+  /* as bolinhas da equipe no Estúdio, uma cor por pessoa (repetem a partir da sétima) */
+  --cor-equipe-1: #d9653b;
+  --cor-equipe-2: #2f4a3a;
+  --cor-equipe-3: #b9a888;
+  --cor-equipe-4: #3a3a38;
+  --cor-equipe-5: #cfc9bd;
+  --cor-equipe-6: #7d8467;
+
+  /* escala para telas grandes: o layout foi calibrado em 1456 px de largura. --u vale 1px até lá e cresce na
+     proporção da tela acima disso (2560 px → ~1,76px), para textos, pílulas e espaços acompanharem o wordmark e as
+     fotos, que já crescem em vw. Abaixo de 1456 px (notebook, tablet, celular) nada muda. Tamanho fixo novo: calc(N * var(--u)). */
+  --u: max(1px, calc(100vw / 1456));
+  /* a mesma ideia, limitada também pela altura (base 840 px): para espaços verticais de seções presas à altura da
+     tela (o método), que numa tela larga e baixa não podem crescer com a largura e roubar a altura das fotos */
+  --u-v: max(1px, min(calc(100vw / 1456), calc(100svh / 840)));
+
+  /* tipo (Geist pelo Fontsource, importada em main.css) */
+  --fonte: "Geist Variable", "Helvetica Neue", Arial, sans-serif;
+  --t-micro: calc(12 * var(--u));
+  --t-ui: calc(13 * var(--u));
+  --t-corpo: calc(15 * var(--u));
+  --t-frase: clamp(24px, 2.9vw, calc(52 * var(--u)));
+  --t-cliente: clamp(56px, 8.4vw, calc(150 * var(--u)));
+
+  /* espaço */
+  --margem: clamp(16px, 2.6vw, calc(40 * var(--u)));
+  --raio-pilula: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* noite: o mesmo estúdio de luz apagada; as fotos claras acendem no túnel escuro */
+:root[data-tema='noite'] {
+  --cor-fundo: #151513;
+  --cor-tinta: #eeeae1;
+  --cor-tinta-2: #a39e94;
+  --cor-apagada: #6c6861;
+  --cor-fio: #34322d;
+  --cor-pilula: #262521;
+  --cor-acento: #d9653b;
+  --cor-sobre-acento: #ffffff;
+  --cor-marca: #8fb39b;
+  --cor-papel: #1d1c19;
+  --cor-guia: #57534b;
+  --cor-quadro: #22211d;
+  --cor-sombra: rgb(0 0 0 / .6);
+  --cor-equipe-1: #d9653b;
+  --cor-equipe-2: #8fb39b;
+  --cor-equipe-3: #b9a888;
+  --cor-equipe-4: #eeeae1;
+  --cor-equipe-5: #6c6861;
+  --cor-equipe-6: #7d8467;
+}
+
+/* mar: azul de maré, para um estúdio de luz fria */
+:root[data-tema='mar'] {
+  --cor-fundo: #e6ecee;
+  --cor-tinta: #0e1c25;
+  --cor-tinta-2: #4b5b65;
+  --cor-apagada: #8a979e;
+  --cor-fio: #c8d3d8;
+  --cor-pilula: #ffffff;
+  --cor-acento: #1d6b86;
+  --cor-sobre-acento: #ffffff;
+  --cor-marca: #1d6b86;
+  --cor-papel: #f1f5f6;
+  --cor-guia: #9aa9b0;
+  --cor-quadro: #dde5e8;
+  --cor-sombra: rgb(14 28 37 / .45);
+  --cor-equipe-1: #1d6b86;
+  --cor-equipe-2: #e07b4f;
+  --cor-equipe-3: #9fb7c1;
+  --cor-equipe-4: #0e1c25;
+  --cor-equipe-5: #c8d3d8;
+  --cor-equipe-6: #5f8a7a;
+}
